@@ -53,7 +53,10 @@ export class RestApplication {
     // const result = await this.offerService.findPremiumByCity('Brussels');
     // console.log(result);
     // 722632bfe89e1550f4d2c268f4ae7a3d5d8fcc2b8394a34e959b2b180d3aaacd
-    // const a = await this.userService.login({email: 'aaa@ooo.com', password: '123456'});
+    // const aa = await this.userService.create({email: 'ooo@ooo.com', password: '123456', type: 'Standard', name: 'Lexa'}, this.config.get('SALT'));
+    // console.log(aa);
+    // const a = await this.userService.login({email: 'ooo@ooo.com', password: '123456'}, this.config.get('SALT'));
+    // console.log(a);
     // const b = await this.userService.addFavourite({email: 'aaa@ooo.com', token: a}, '6af70c446328f688a64ad3bd');
     // const b = await this.userService.create({name: 'test', type: 'Standard', email: 'acjn@zc.com', password: 'qwerty', avatarPath: ''}, 'jcanksan');
     // const a = await this.userService.login({email: 'acjn@zc.com', password: 'qwerty'});
@@ -80,6 +83,10 @@ export class RestApplication {
 
   private async _initMiddleware() {
     this.server.use(express.json());
+    this.server.use(
+      '/upload',
+      express.static(this.config.get('UPLOAD_DIRECTORY'))
+    );
   }
 
   private async _initControllers() {

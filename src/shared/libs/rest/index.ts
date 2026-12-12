@@ -10,3 +10,5 @@ export * from './errors/http-error.js';
 export * from './middleware/middleware.interface.js';
 export * from './middleware/validate-object-id.middleware.js';
 export * from './middleware/validate-dto.middleware.js';
+export * from './middleware/document-exists.middleware.js';
+export * from './middleware/upload-file.middleware.js';

@@ -1,0 +1,40 @@
+# Пользователи
+## Создать нового пользователя
+
+POST http://localhost:4000/users/register HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "aaa@aaa.net",
+  "name": "Sardelka",
+  "password": "111111",
+  "type": "Pro"
+}
+
+###
+
+## Авторизовать пользователя
+
+POST http://localhost:4000/users/login HTTP/1.1
+Content-Type: application/json
+
+{
+  "email": "aaa@aaa.net",
+  "password": "111111"
+}
+
+###
+
+## Отправить изображение
+
+POST http://localhost:4000/users/6b1d5069ea12ac90fd538abe/avatar HTTP/1.1
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="avatar"; filename="break.png"
+Content-Type: image/png
+
+< /Users/aleksandraizmaylova/Desktop/Изображения/break.png
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+###
