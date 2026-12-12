@@ -1,4 +1,3 @@
-import { User } from './user.type.js';
 import { City } from './city.type.js';
 import { Coordinates } from './coordinates.type.js';
 import { AccommodationType } from './accommodation-type.type.js';
@@ -8,17 +7,17 @@ export type Offer = {
   title: string;
   description: string;
   publishDate: Date;
-  city?: City;
+  city: City;
   preview: string;
   photos: string[];
   isPremium: boolean;
   rating: number;
-  accommodationType?: AccommodationType
+  accommodationType: AccommodationType
   roomsCount: number;
   guestsCount: number;
   rentalCost: number;
-  amenities?: Amenity[];
-  author: User;
+  amenities: Amenity[];
+  author: string;
   commentsCount: number;
   coordinates: Coordinates;
 }

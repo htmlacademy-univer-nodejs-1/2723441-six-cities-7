@@ -1,5 +1,6 @@
-import { Expose } from 'class-transformer';
+import {Expose, Type} from 'class-transformer';
 import {AccommodationType, Amenity, City, Coordinates} from '../../../types/index.js';
+import {UserRdo} from "../../user/rdo/user.rdo.js";
 
 export class OfferRdo {
   @Expose()
@@ -54,4 +55,8 @@ export class FullOfferRdo extends OfferRdo {
 
   @Expose()
   public coordinates!: Coordinates;
+
+  @Expose()
+  @Type(() => UserRdo)
+  public author!: UserRdo;
 }

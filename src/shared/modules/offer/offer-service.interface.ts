@@ -2,7 +2,7 @@ import {CreateOfferDto} from './dto/create-offer.dto.js';
 import {OfferEntity} from './offer.entity.js';
 import {DocumentType} from '@typegoose/typegoose';
 import {UpdateOfferDto} from './dto/update-offer.dto.js';
-import {AuthorizedUserDto} from "../user/dto/authorized-user.dto.js";
+import {AuthorizedUserDto} from '../user/dto/authorized-user.dto.js';
 
 export interface OfferService {
   create(dto: CreateOfferDto, authDto: AuthorizedUserDto): Promise<DocumentType<OfferEntity>>;
@@ -13,4 +13,5 @@ export interface OfferService {
   findPremiumByCity(city: string): Promise<DocumentType<OfferEntity>[]>;
   incCommentCount(offerId: string): Promise<DocumentType<OfferEntity> | null>;
   updateRating(offerId: string, rating: number): Promise<DocumentType<OfferEntity> | null>;
+  exists(documentId: string): Promise<boolean>;
 }

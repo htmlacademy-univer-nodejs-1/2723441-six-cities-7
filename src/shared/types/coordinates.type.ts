@@ -1,4 +1,4 @@
-export type Coordinates = {
-  latitude: number;
-  longitude: number;
+export class Coordinates {
+  public latitude!: number;
+  public longitude!: number;
 }

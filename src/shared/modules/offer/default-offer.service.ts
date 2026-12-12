@@ -108,4 +108,10 @@ export class DefaultOfferService implements OfferService {
       { updatePipeline: true, returnDocument: 'after' })
       .exec();
   }
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars,@typescript-eslint/ban-ts-comment
+  // @ts-ignore
+  public async exists(documentId: string): Promise<boolean> {
+    return false; // заглушка
+  }
 }

@@ -6,7 +6,8 @@ import { DatabaseClient, MongoDatabaseClient } from '../../shared/libs/database-
 import { Logger } from '../../shared/libs/logger/index.js';
 import { PinoLogger } from '../../shared/libs/logger/index.js';
 import { DEFAULT_DB_PORT } from './command.constant.js';
-import {Offer} from '../../shared/types/index.js';
+import { Offer } from '../../shared/types/index.js';
+import { UserModel } from '../../shared/modules/user/index.js';
 
 export class ImportCommand implements Command {
   private offerService: OfferService;
@@ -18,7 +19,7 @@ export class ImportCommand implements Command {
     this.onCompleteImport = this.onCompleteImport.bind(this);
 
     this.logger = new PinoLogger();
-    this.offerService = new DefaultOfferService(this.logger, OfferModel);
+    this.offerService = new DefaultOfferService(this.logger, OfferModel, UserModel);
     this.databaseClient = new MongoDatabaseClient(this.logger);
   }
 
@@ -48,9 +49,9 @@ export class ImportCommand implements Command {
       guestsCount: offer.guestsCount,
       rentalCost: offer.rentalCost,
       amenities: offer.amenities,
-      author: offer.author,
+      authorId: offer.author,
       coordinates: offer.coordinates,
-    });
+    }, { email: 'import_command@cli.app', token: '' });
   }
 
   public getName(): string {

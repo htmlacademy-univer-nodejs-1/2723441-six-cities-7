@@ -1,6 +1,6 @@
 import { defaultClasses, getModelForClass, modelOptions, prop, Ref } from '@typegoose/typegoose';
 import { OfferEntity } from '../offer/index.js';
-import { UserEntity } from '../user/index.js';
+import type { UserEntity } from '../user/index.js';
 
 export interface CommentEntity extends defaultClasses.Base {}
 
@@ -21,7 +21,7 @@ export class CommentEntity extends defaultClasses.TimeStamps {
   public offerId!: Ref<OfferEntity>;
 
   @prop({
-    ref: UserEntity,
+    ref: 'UserEntity',
     required: true,
   })
   public userId!: Ref<UserEntity>;

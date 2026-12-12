@@ -1,5 +1,6 @@
-import {defaultClasses, getModelForClass, modelOptions, prop } from '@typegoose/typegoose';
-import {AccommodationType, AccommodationTypes, Amenity, Cities, City, Coordinates, User} from '../../types/index.js';
+import {defaultClasses, getModelForClass, modelOptions, prop, Ref} from '@typegoose/typegoose';
+import {AccommodationType, AccommodationTypes, Amenity, Cities, City, Coordinates} from '../../types/index.js';
+import type {UserEntity} from '../user/index.js';
 
 export interface OfferEntity extends defaultClasses.Base {}
 
@@ -49,8 +50,8 @@ export class OfferEntity extends defaultClasses.TimeStamps {
   @prop({ required: true })
   public amenities?: Amenity[];
 
-  @prop({ required: true })
-  public author!: User;
+  @prop({ ref: 'UserEntity', required: true })
+  public author!: Ref<UserEntity>;
 
   @prop({ required: false, default: 0 })
   public commentsCount!: number;
