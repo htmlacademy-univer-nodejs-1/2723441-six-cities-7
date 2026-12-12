@@ -1,6 +1,6 @@
 import {Expose, Type} from 'class-transformer';
 import {AccommodationType, Amenity, City, Coordinates} from '../../../types/index.js';
-import {UserRdo} from "../../user/rdo/user.rdo.js";
+import {UserRdo} from '../../user/rdo/user.rdo.js';
 
 export class OfferRdo {
   @Expose()
