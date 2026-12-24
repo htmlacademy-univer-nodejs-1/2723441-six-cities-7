@@ -1,4 +1,4 @@
-import { inject, injectable } from 'inversify';
+import { inject, injectable, injectFromBase } from 'inversify';
 import { Request, Response } from 'express';
 import {
   BaseController, CheckAnonymousMiddleware,
@@ -23,6 +23,7 @@ import { LoggedUserRdo } from './rdo/logged-user.rdo.js';
 import { UploadAvatarRequest } from './upload-avatar-request.type.js';
 
 @injectable()
+@injectFromBase()
 export class UserController extends BaseController {
   constructor(
     @inject(Component.Logger) protected readonly logger: Logger,
@@ -95,7 +96,7 @@ export class UserController extends BaseController {
   ): Promise<void> {
     const user = await this.authService.verify(body);
     const token = await this.authService.authenticate(user);
-    this.ok(res, fillDTO(LoggedUserRdo, { email: user.email, token }));
+    this.ok(res, Object.assign(fillDTO(LoggedUserRdo, user), { token }));
   }
 
   public async check(
@@ -135,7 +136,7 @@ export class UserController extends BaseController {
     }
 
     const result = await this.userService.uploadAvatar(tokenPayload.id, {
-      avatarPath: `/upload/${file.filename}`
+      avatarPath: file.filename
     });
     this.created(res, fillDTO(UserRdo, result));
   }

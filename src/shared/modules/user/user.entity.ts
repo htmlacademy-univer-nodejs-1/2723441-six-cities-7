@@ -3,8 +3,6 @@ import {User, UserType, UserTypes} from '../../types/index.js';
 import {createSHA256} from '../../helpers/index.js';
 import {OfferEntity} from '../offer/index.js';
 
-export const DEFAULT_AVATAR_PATH = 'avatar.jpg';
-
 export interface UserEntity extends defaultClasses.Base {
 }
 
@@ -41,7 +39,7 @@ export class UserEntity extends defaultClasses.TimeStamps implements User {
     super();
     this.name = userData.name;
     this.email = userData.email;
-    this.avatarPath = userData.avatarPath ?? DEFAULT_AVATAR_PATH;
+    this.avatarPath = userData.avatarPath;
     this.password = '';
     this.type = userData.type ?? 'Standard';
     this.favouriteOffers = [];

@@ -43,7 +43,6 @@ export class ImportCommand implements Command {
     const user = await this.userService.findOrCreate({
       name: offer.author.name,
       email: offer.author.email,
-      avatarPath: offer.author.avatarPath,
       password: offer.author.password,
       type: offer.author.type ?? 'Standard',
     }, this.config.get('SALT'));

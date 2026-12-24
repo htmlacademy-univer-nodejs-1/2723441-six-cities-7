@@ -164,6 +164,12 @@ paths:
       requestBody:
         description: Информация для создания нового предложения.
         content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/createOfferFormData'
+            encoding:
+              coordinates:
+                contentType: application/json
           application/json:
             schema:
               $ref: '#/components/schemas/createOffer'
@@ -512,10 +518,6 @@ components:
           example: 123456
           minLength: 6
           maxLength: 12
-        avatarPath:
-          type: string
-          default: avatar.jpg
-          pattern: '\.(jpg|jpeg|png)$'
         type:
           type: string
           enum: [Pro, Standard]
@@ -554,10 +556,21 @@ components:
           format: email
         token:
           type: string
+        name:
+          type: string
+          example: Keks
+          minLength: 1
+          maxLength: 15
+        avatarPath:
+          type: string
+          description: Полный URL изображения аватара.
+          pattern: '\.(jpg|jpeg|png)$'
 
       required:
         - email
         - token
+        - name
+        - avatarPath
 
     user:
       type: object
@@ -577,6 +590,7 @@ components:
           maxLength: 15
         avatarPath:
           type: string
+          description: Полный URL изображения аватара.
           default: avatar.jpg
           pattern: '\.(jpg|jpeg|png)$'
         type:
@@ -737,6 +751,82 @@ components:
             - guestsCount
             - amenities
             - coordinates
+
+    createOfferFormData:
+      type: object
+
+      properties:
+        title:
+          type: string
+          minLength: 10
+          maxLength: 100
+        description:
+          type: string
+          minLength: 20
+          maxLength: 1024
+        publishDate:
+          type: string
+          format: date-time
+        city:
+          type: string
+          enum: [Paris, Cologne, Brussels, Amsterdam, Hamburg, Dusseldorf]
+        preview:
+          type: string
+          format: binary
+        photos:
+          type: array
+          minItems: 6
+          maxItems: 6
+          items:
+            type: string
+            format: binary
+        isPremium:
+          type: boolean
+        rating:
+          type: number
+          minimum: 1
+          maximum: 5
+          multipleOf: 0.1
+        accommodationType:
+          type: string
+          enum: [apartment, house, room, hotel]
+        roomsCount:
+          type: integer
+          minimum: 1
+          maximum: 8
+        guestsCount:
+          type: integer
+          minimum: 1
+          maximum: 10
+        rentalCost:
+          type: number
+          minimum: 100
+          maximum: 100000
+        amenities:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items:
+            type: string
+            enum: [Breakfast, Air conditioning, Laptop friendly workspace, Baby seat, Washer, Towels, Fridge]
+        coordinates:
+          $ref: '#/components/schemas/coordinates'
+
+      required:
+        - title
+        - description
+        - publishDate
+        - city
+        - preview
+        - photos
+        - isPremium
+        - rating
+        - accommodationType
+        - roomsCount
+        - guestsCount
+        - rentalCost
+        - amenities
+        - coordinates
 
     updateOffer:
       type: object

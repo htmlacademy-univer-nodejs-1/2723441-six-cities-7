@@ -59,7 +59,7 @@ export class OfferEntity extends defaultClasses.TimeStamps {
   @prop({ required: false, default: 0 })
   public commentsCount!: number;
 
-  @prop({ required: true })
+  @prop({ required: true, _id: false })
   public coordinates!: Coordinates;
 
   @prop({ required: false, default: 0 })

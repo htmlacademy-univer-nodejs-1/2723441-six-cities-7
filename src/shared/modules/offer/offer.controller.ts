@@ -1,8 +1,8 @@
-import { inject, injectable } from 'inversify';
+import { inject, injectable, injectFromBase } from 'inversify';
 import { Request, Response } from 'express';
 import {
   BaseController, CheckAuthorMiddleware, DocumentExistsMiddleware,
-  HttpMethod, PrivateRouteMiddleware, ValidateCityMiddleware,
+  HttpMethod, PrivateRouteMiddleware, UploadFieldsMiddleware, ValidateCityMiddleware,
   ValidateDtoMiddleware,
   ValidateObjectIdMiddleware
 } from '../../libs/rest/index.js';
@@ -17,15 +17,19 @@ import { UserService } from '../user/index.js';
 import { ParamOfferId } from './type/param-offerid.type.js';
 import { CommentRdo, CommentService, CreateCommentDto } from '../comment/index.js';
 import { CreateCommentRequest } from '../comment/types/create-comment-request.type.js';
+import { Config, RestSchema } from '../../libs/config/index.js';
 import { UserRdo } from '../user/rdo/user.rdo.js';
+import { NormalizeOfferDataMiddleware } from './middleware/normalize-offer-data.middleware.js';
 
 @injectable()
+@injectFromBase()
 export class OfferController extends BaseController {
   constructor(
     @inject(Component.Logger) protected readonly logger: Logger,
     @inject(Component.OfferService) private readonly offerService: OfferService,
     @inject(Component.UserService) private readonly userService: UserService,
     @inject(Component.CommentService) private readonly commentService: CommentService,
+    @inject(Component.Config) private readonly configService: Config<RestSchema>,
   ) {
     super(logger);
 
@@ -38,7 +42,12 @@ export class OfferController extends BaseController {
       handler: this.create,
       middlewares: [
         new PrivateRouteMiddleware(),
-        new ValidateDtoMiddleware(CreateOfferDto)
+        new UploadFieldsMiddleware(this.configService.get('UPLOAD_DIRECTORY'), [
+          { name: 'preview', maxCount: 1 },
+          { name: 'photos', maxCount: 6 },
+        ]),
+        new NormalizeOfferDataMiddleware(),
+        new ValidateDtoMiddleware(CreateOfferDto),
       ]
     });
     this.addRoute({

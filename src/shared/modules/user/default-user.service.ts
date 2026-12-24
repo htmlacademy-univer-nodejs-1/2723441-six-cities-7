@@ -7,6 +7,7 @@ import { Component } from '../../types/index.js';
 import { Logger } from '../../libs/logger/index.js';
 import { OfferEntity } from '../offer/index.js';
 import { UploadAvatarDto } from './dto/upload-avatar.dto.js';
+import { DEFAULT_AVATAR_FILE_NAME } from './user.constant.js';
 
 @injectable()
 export class DefaultUserService implements UserService {
@@ -70,7 +71,7 @@ export class DefaultUserService implements UserService {
       return Promise.reject('Пользователь с таким email уже существует');
     }
 
-    const newUser = new UserEntity(dto);
+    const newUser = new UserEntity({ ...dto, avatarPath: DEFAULT_AVATAR_FILE_NAME });
     newUser.setPassword(dto.password, salt);
 
     const result = await this.userModel.create(newUser);
